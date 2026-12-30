@@ -89,7 +89,7 @@
     renderBerita();
   };
   $$('.chip').forEach(c => c.addEventListener('click', () => pilih(c.dataset.cat, c)));
-  $$('[data-event]').forEach(a => a.addEventListener('click', () => pilih('event kota')));
+  $$('[data-event]').forEach(a => a.addEventListener('click', () => pilih('event')));
   $('#news-more').addEventListener('click', () => { semua = !semua; renderBerita(); });
 
   /* ---------- Direktori ---------- */

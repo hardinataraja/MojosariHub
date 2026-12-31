@@ -46,7 +46,7 @@
     const r = rating(item.rating), premium = r > 5, s = status(item.jam);
     return `<div class="kartu-wrap"><article class="kartu">
       <div class="foto"><img src="${url(item.foto)}" alt="${esc(item.nama)}" loading="lazy">
-        <span class="badge ${premium ? 'badge--premium' : ''}">${premium ? '★ Premium Partner' : '⭐ ' + r.toFixed(1)}</span>
+        <span class="badge ${premium ? 'badge--premium' : ''}">${premium ? '★ Premium Partner' : r ? '⭐ ' + r.toFixed(1) : '✨ Baru'}</span>
         <span class="badge status ${s.cls}"><i></i>${s.text}</span></div>
       <div class="badan"><span class="jenis">${esc(item.jenis)}</span><h3>${esc(item.nama)}</h3>
         <p class="desc">${esc(item.desc)}</p>

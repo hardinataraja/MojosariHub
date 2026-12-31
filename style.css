@@ -257,3 +257,16 @@ body:has(.header:not(.sembunyi)) .filterbar{top:88px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .loader,.wipe,.cursor{display:none}
 }
+
+/* 16. Form pendaftaran */
+.formulir{display:grid;gap:18px;line-height:1.5;font-size:1rem}
+.formulir label{display:block;font-weight:700;min-width:0}
+.formulir small{display:block;font-weight:400;opacity:.7}
+.formulir input:not([type=checkbox]),.formulir select,.formulir textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:var(--garis);border-radius:14px;background:#fff;font:inherit;font-weight:400;font-size:16px}
+.formulir fieldset{border:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formulir legend{font-weight:700;margin-bottom:6px}
+.formulir .setuju{display:flex;gap:10px;font-weight:400}.setuju input{width:22px;height:22px;flex:none}
+.formulir .jebakan{position:absolute;left:-9999px}
+#pratinjau{max-height:220px;border-radius:14px;border:var(--garis);justify-self:start}
+#pratinjau[hidden]{display:none}
+#pesan{font-weight:800}

@@ -22,4 +22,14 @@
     <lastmod>2026-12-31</lastmod>
     <priority>0.60</priority>
   </url>
+  <url>
+    <loc>https://mojosarihub.com/loker.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://mojosarihub.com/pasang-loker.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.50</priority>
+  </url>
 </urlset>

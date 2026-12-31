@@ -36,15 +36,14 @@
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form)), f = file.files[0];
     const gagal = t => { pesan.textContent = '⚠️ ' + t; };
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size > 8 * 1024 * 1024) return gagal('Foto harus JPG, PNG, atau WebP, maksimal 8 MB.');
+    if (f && (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size > 8 * 1024 * 1024)) return gagal('Foto harus JPG, PNG, atau WebP, maksimal 8 MB.');
     if (!!d.buka !== !!d.tutup) return gagal('Isi jam buka dan tutup, atau kosongkan keduanya.');
-    btn.disabled = true; pesan.textContent = '⏳ Mengupload foto…';
+    btn.disabled = true; pesan.textContent = '⏳ Sebentar…';
     try {
-      sudahUpload = sudahUpload || await upload(f);
+      if (f) sudahUpload = sudahUpload || await upload(f);
       pesan.textContent = '⏳ Mengirim data…';
       const res = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'ajukan', nama: d.nama, jenis: d.jenis, maps: d.maps, desc: d.desc, wa: d.wa, situs: d.situs,
-          jam: d.buka ? `${d.buka}-${d.tutup}` : '', foto: sudahUpload }) });
+        body: JSON.stringify({ ...d, action: form.dataset.aksi || 'ajukan', jam: d.buka ? `${d.buka}-${d.tutup}` : '', foto: sudahUpload || '' }) });
       const j = await res.json().catch(() => ({ ok: false, error: 'Server belum siap menerima pendaftaran.' }));
       if (!j.ok) throw new Error(j.error);
       form.reset(); lihat.hidden = true; sudahUpload = null;

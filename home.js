@@ -84,21 +84,96 @@
 
   const pilih = (cat, btn) => {
     kategori = cat; semua = false;
-    $$('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.cat === cat));
+    $$('.chip[data-cat]').forEach(c => c.setAttribute('aria-pressed', c.dataset.cat === cat));
     if (btn) { const b = btn.getBoundingClientRect(); konfeti(b.left + b.width / 2, b.top); }
     renderBerita();
   };
-  $$('.chip').forEach(c => c.addEventListener('click', () => pilih(c.dataset.cat, c)));
+  $$('.chip[data-cat]').forEach(c => c.addEventListener('click', () => pilih(c.dataset.cat, c)));
   $$('[data-event]').forEach(a => a.addEventListener('click', () => pilih('event')));
   $('#news-more').addEventListener('click', () => { semua = !semua; renderBerita(); });
 
   /* ---------- Direktori ---------- */
-  const renderDir = data => {
-    const box = $('#directory');
-    const top = [...data].sort((a, b) => rating(b.rating) - rating(a.rating)).slice(0, 4);
-    box.innerHTML = top.map(kartuBisnis).join('') || '<div class="kosong-data"><span class="emo">🔍</span>Belum ketemu. Coba kata kunci lain!</div>';
-    muncul([...box.children]);
+  /* Carousel: jalan pelan, bisa di-swipe (HP) atau ditarik (mouse), berputar terus */
+  const rel = $('#directory');
+  const LAJU = 28; // piksel per detik
+  let set = 0, pos = 0, jedaSampai = 0, hover = false, sentuh = false, tarik = null, geser = false, lalu = 0, terlihat = true;
+  const jeda = (ms = 2500) => { jedaSampai = performance.now() + ms; };
+  const putarBalik = () => {
+    if (!set) return;
+    if (rel.scrollLeft < set * .5) rel.scrollLeft += set;
+    else if (rel.scrollLeft >= set * 1.5) rel.scrollLeft -= set;
+    pos = rel.scrollLeft;
+    if (tarik) tarik.kiri = pos + (tarik.akhir - tarik.x);
   };
+  const jalan = t => {
+    const dt = Math.min(t - lalu, 50) / 1000; lalu = t;
+    if (set && !tenang) {
+      if (hover || sentuh || tarik || t < jedaSampai || !terlihat || rel.contains(document.activeElement) && document.activeElement !== rel) pos = rel.scrollLeft;
+      else { pos += LAJU * dt; if (pos >= set * 1.5) pos -= set; rel.scrollLeft = pos; }
+    }
+    requestAnimationFrame(jalan);
+  };
+  requestAnimationFrame(jalan);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { terlihat = e.isIntersecting; }).observe(rel);
+
+  rel.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+  rel.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hover = false; });
+  rel.addEventListener('touchstart', () => { sentuh = true; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(n => rel.addEventListener(n, () => { sentuh = false; jeda(); }, { passive: true }));
+  rel.addEventListener('wheel', () => jeda(), { passive: true });
+  // pindah ke salinan tengah hanya saat jari sudah lepas, supaya swipe tidak tersendat
+  let diam;
+  rel.addEventListener('scroll', () => {
+    if (performance.now() >= jedaSampai && !hover && !sentuh) return;
+    clearTimeout(diam); diam = setTimeout(() => { if (!sentuh) putarBalik(); }, 160);
+  }, { passive: true });
+  rel.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button) return;
+    tarik = { x: e.clientX, akhir: e.clientX, kiri: rel.scrollLeft }; geser = false;
+  });
+  addEventListener('pointermove', e => {
+    if (!tarik) return;
+    tarik.akhir = e.clientX;
+    if (Math.abs(e.clientX - tarik.x) > 6) { geser = true; rel.classList.add('ditarik'); }
+    if (geser) rel.scrollLeft = tarik.kiri - (e.clientX - tarik.x);
+  });
+  addEventListener('pointerup', () => {
+    if (!tarik) return;
+    tarik = null; rel.classList.remove('ditarik'); putarBalik(); jeda(1500);
+  });
+  rel.addEventListener('dragstart', e => e.preventDefault());
+  rel.addEventListener('click', e => { if (geser) { e.preventDefault(); e.stopPropagation(); geser = false; } }, true);
+  rel.addEventListener('keydown', e => {
+    if (e.target !== rel || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault(); jeda(4000);
+    rel.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 300, behavior: tenang ? 'auto' : 'smooth' });
+  });
+
+  let daftarTampil = null;
+  const renderDir = data => {
+    daftarTampil = data;
+    const top = [...data].sort((a, b) => rating(b.rating) - rating(a.rating)).slice(0, 10);
+    set = 0; rel.scrollLeft = pos = 0;
+    rel.innerHTML = top.map(kartuBisnis).join('') || '<div class="kosong-data"><span class="emo">🔍</span>Belum ketemu. Coba kata kunci lain!</div>';
+    const asli = [...rel.children];
+    // Hanya diputar kalau kartunya memang melebihi lebar layar
+    const perluPutar = !tenang && top.length > 1 && rel.scrollWidth > rel.clientWidth + 4;
+    rel.classList.toggle('pendek', rel.scrollWidth <= rel.clientWidth + 4);
+    if (perluPutar) {
+      const salin = () => asli.map(el => {
+        const c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true');
+        $$('a,button', c).forEach(x => { x.tabIndex = -1; });
+        return c;
+      });
+      rel.prepend(...salin()); rel.append(...salin());
+      set = asli[0].offsetLeft - rel.children[0].offsetLeft;
+      rel.scrollLeft = pos = set;
+    }
+    if (gs) gs.fromTo(rel, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: .7, ease: 'power3.out', overwrite: true, clearProps: 'transform,opacity' });
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  };
+  let lebar = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lebar && daftarTampil) { lebar = innerWidth; renderDir(daftarTampil); } });
   let tunda;
   input.addEventListener('input', () => {
     clearTimeout(tunda);

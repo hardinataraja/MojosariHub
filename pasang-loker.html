@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pasang Lowongan - Mojosari Hub</title>
+<meta name="description" content="Bagikan info lowongan kerja untuk warga Mojosari.">
+<meta name="developer" content="Musa Ababil">
+<meta name="portfolio" content="https://portofolio-musa.vercel.app">
+<meta name="author" content="Musa Ababil - portofolio-musa.vercel.app">
+<meta name="theme-color" content="#0868b5">
+<link rel="canonical" href="https://mojosarihub.com/pasang-loker.html">
+<link rel="icon" type="image/png" href="/logo-mojosarihub.png">
+<link rel="apple-touch-icon" href="/logo-mojosarihub.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="app.js"></script>
+<script defer src="daftar.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Langsung ke konten</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="header"><div class="wrap nav">
+  <a class="brand" href="index.html"><img src="logo-mark.png" alt="" width="32" height="40"><span>Mojosari<b>Hub</b></span></a>
+  <nav aria-label="Utama"><ul class="menu" id="menu">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="index.html#berita">Berita</a></li>
+    <li><a href="direktori.html">Direktori</a></li>
+    <li><a href="loker.html" aria-current="page">Loker</a></li>
+    <li><a href="index.html#berita" data-event>Event</a></li>
+    <li class="hp-saja"><a href="https://www.facebook.com/share/g/17zaiMSysH/" target="_blank" rel="noopener">Grup Warga ↗</a></li>
+  </ul></nav>
+  <a class="btn btn--biru" data-magnet href="https://www.facebook.com/share/g/17zaiMSysH/" target="_blank" rel="noopener">👋 Grup Warga</a>
+  <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+</div></header>
+<main id="main">
+<section class="page-hero artikel">
+  <span class="tag">📢 Bagikan info loker</span>
+  <h1 style="margin:20px 0"><span style="display:inline-block;overflow:visible" class="kata">Pasang</span> <span class="stabilo"><span style="display:inline-block;overflow:visible" class="kata">lowongan</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C50 3 90 20 130 10 S180 6 196 11"/></svg></span></h1>
+  <p style="margin-bottom:30px">Isi formnya, admin cek dulu, lalu tayang di halaman Loker.</p>
+  <form class="teks formulir" id="form-daftar" data-aksi="ajukanLoker">
+    <label>Posisi yang dicari<input name="posisi" required minlength="3" maxlength="80" placeholder="mis. Kasir"></label>
+    <label>Nama perusahaan / usaha<input name="perusahaan" required minlength="3" maxlength="80"></label>
+    <label>Lokasi kerja<input name="lokasi" required minlength="3" maxlength="100" placeholder="mis. Mojosari, dekat pasar"></label>
+    <label>Tipe kerja<select name="tipe" required><option>Full-time</option><option>Part-time</option><option>Freelance</option><option>Magang</option><option>Harian</option></select></label>
+    <label>Gaji (boleh kosong)<input name="gaji" maxlength="60" placeholder="mis. Rp2 - 2,5 juta"></label>
+    <label>Batas lamar (boleh kosong)<input type="date" name="batas"></label>
+    <label>Deskripsi pekerjaan<textarea name="deskripsi" rows="5" required minlength="20" maxlength="1500"></textarea></label>
+    <label>Syarat (satu per baris)<textarea name="syarat" rows="4" maxlength="1000"></textarea></label>
+    <label>Kontak untuk melamar<input name="kontak" required maxlength="80" placeholder="Nomor WA atau email"><small>Ditampilkan di web supaya pelamar bisa menghubungi.</small></label>
+    <label>Gambar / poster (boleh kosong)<input type="file" id="foto" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG, atau WebP. Maksimal 8 MB.</small></label>
+    <img id="pratinjau" alt="Pratinjau gambar" hidden>
+    <label>Nomor WhatsApp kamu<input type="tel" name="wa" required pattern="[0-9+ \-]{9,18}" autocomplete="tel"><small>Hanya untuk verifikasi admin, tidak ditampilkan.</small></label>
+    <label class="jebakan" aria-hidden="true">Situs<input name="situs" tabindex="-1" autocomplete="off"></label>
+    <label class="setuju"><input type="checkbox" required> Info ini benar, tidak memungut biaya dari pelamar, dan saya berhak membagikannya.</label>
+    <button class="btn btn--biru" id="kirim">Kirim lowongan</button>
+    <p id="pesan" role="status"></p>
+  </form>
+</section>
+</main>
+<footer class="footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html"><img src="logo-mark.png" alt="" width="44" height="50" loading="lazy"><span>Mojosari<b>Hub</b></span></a>
+      <p style="max-width:40ch;margin-top:14px;opacity:.75">Portal info lokal yang menghubungkan warga Mojosari dengan berita, event, dan usaha di sekitar.</p></div>
+    <div><h3>Jelajah</h3><ul><li><a href="index.html">Beranda</a></li><li><a href="index.html#berita">Berita</a></li><li><a href="direktori.html">Direktori</a></li><li><a href="loker.html">Lowongan Kerja</a></li><li><a href="https://www.facebook.com/share/g/17zaiMSysH/" target="_blank" rel="noopener">Grup Warga</a></li></ul></div>
+    <div><h3>Kontak</h3><ul><li><a href="https://wa.me/6282111887939" target="_blank" rel="noopener">+62 821-1188-7939</a></li><li><a href="mailto:admin@mojosarihub.com">admin@mojosarihub.com</a></li></ul></div>
+  </div>
+  <div class="raksasa" aria-hidden="true">MOJOSARI HUB</div>
+  <div class="copy"><span>&copy; 2026 Mojosari Hub. All rights reserved.</span><span>Crafted with 💛 by M.A</span></div>
+</div></footer>
+<button class="naik" type="button" aria-label="Kembali ke atas">🚀</button>
+<div class="toast" role="status"></div>
+<div class="wipe" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+</body>
+</html>

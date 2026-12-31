@@ -270,3 +270,26 @@ body:has(.header:not(.sembunyi)) .filterbar{top:88px}
 #pratinjau{max-height:220px;border-radius:14px;border:var(--garis);justify-self:start}
 #pratinjau[hidden]{display:none}
 #pesan{font-weight:800}
+
+/* 17. Carousel direktori */
+.carousel{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab;
+  width:100vw;margin-left:calc(50% - 50vw);padding:14px 20px 26px;position:relative;
+  mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.carousel::-webkit-scrollbar{display:none}
+.carousel>*{flex:0 0 min(78vw,290px)}
+.carousel.ditarik{cursor:grabbing;user-select:none}
+.carousel.pendek{justify-content:safe center;mask-image:none}
+.carousel>.kosong-data{flex-basis:min(100%,600px)}
+
+/* 18. Loker */
+.daftar-loker{max-width:860px;margin:28px auto 0}
+.daftar-loker .baris-berita>div{min-width:0;overflow-wrap:anywhere}
+.label-loker{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.label-loker b{font-size:.74rem;background:var(--kertas);border:1.5px solid var(--tinta);border-radius:99px;padding:2px 10px}
+.awas{max-width:860px;margin:0 auto 20px;border:var(--garis);border-radius:14px;background:#fff3c4;padding:12px 16px;font-weight:700;font-size:.9rem}
+.isi-loker h2{font-size:1.5rem;margin-bottom:10px}.isi-loker ul{padding-left:22px}
+.isi-loker p:first-of-type::first-letter{all:unset}
+.cover img.poster{aspect-ratio:auto;max-height:640px;object-fit:contain}
+.artikel .awas{margin:24px 0 0}
+a.chip{display:inline-block}
+@media(min-width:901px){.hp-saja{display:none}.menu a{padding-inline:13px}}

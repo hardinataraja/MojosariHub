@@ -35,8 +35,9 @@
     <li><a href="index.html" aria-current="page">Beranda</a></li>
     <li><a href="#berita">Berita</a></li>
     <li><a href="direktori.html">Direktori</a></li>
+    <li><a href="loker.html">Loker</a></li>
     <li><a href="#berita" data-event>Event</a></li>
-    <li><a href="https://www.facebook.com/share/g/17zaiMSysH/" target="_blank" rel="noopener">Grup Warga ↗</a></li>
+    <li class="hp-saja"><a href="https://www.facebook.com/share/g/17zaiMSysH/" target="_blank" rel="noopener">Grup Warga ↗</a></li>
   </ul></nav>
   <a class="btn btn--biru" data-magnet href="https://www.facebook.com/share/g/17zaiMSysH/" target="_blank" rel="noopener">👋 Grup Warga</a>
   <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
@@ -80,7 +81,7 @@
   <div class="chips" role="group" aria-label="Filter berita">
     <button type="button" class="chip" data-cat="all" aria-pressed="true">✨ Semua Berita</button>
     <button type="button" class="chip" data-cat="event" aria-pressed="false">🎪 Event &amp; Kuliner</button>
-    <button type="button" class="chip" data-cat="lowongan kerja" aria-pressed="false">💼 Lowongan Kerja</button>
+    <a class="chip" href="loker.html">💼 Lowongan Kerja →</a>
     <button type="button" class="chip" data-cat="info layanan" aria-pressed="false">🛎️ Info Layanan</button>
   </div>
   <div class="news" id="news" aria-live="polite"><div class="skeleton skeleton--besar"></div><div class="daftar"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div></div>
@@ -90,12 +91,12 @@
 <div class="wrap" data-reveal><a class="iklan" id="ad-home"><div class="kosong">📣 Brand kamu di sini<small style="font-size:.9rem;font-family:var(--teks)">Ruang iklan tersedia</small></div></a></div>
 
 <section class="section biru" id="direktori" style="margin-top:80px"><div class="wrap">
-  <div class="head"><div><span class="tag" style="color:var(--tinta)">🏆 Rating tertinggi</span><h2 data-split><span style="display:inline-block;overflow:visible" class="kata">Rekomendasi</span> <span class="stabilo"><span style="display:inline-block;overflow:visible" class="kata">Bisnis</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C50 3 90 20 130 10 S180 6 196 11"/></svg></span></h2><p>Usaha lokal Mojosari. Cek jam buka, langsung meluncur lewat Maps.</p></div>
-    <a class="btn btn--kuning" data-magnet href="direktori.html" style="color:var(--tinta)">Lihat Semua Direktori →</a></div>
+  <div class="head"><div><span class="tag" style="color:var(--tinta)">🏆 Rating tertinggi</span><h2 data-split><span style="display:inline-block;overflow:visible" class="kata">Rekomendasi</span> <span class="stabilo"><span style="display:inline-block;overflow:visible" class="kata">Bisnis</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C50 3 90 20 130 10 S180 6 196 11"/></svg></span></h2><p>Usaha lokal Mojosari. Cek jam buka, langsung meluncur lewat Maps.</p></div></div>
   <label class="cari"><span class="sr">Cari bisnis</span>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg>
   <input type="search" id="biz-search" placeholder="Cari restoran, toko, atau layanan..." autocomplete="off"></label>
-  <div class="grid" id="directory" aria-live="polite"><div class="skeleton skeleton--besar"></div><div class="skeleton skeleton--besar"></div><div class="skeleton skeleton--besar"></div><div class="skeleton skeleton--besar"></div></div>
+  <div class="carousel" id="directory" role="region" aria-label="Rekomendasi bisnis, geser ke samping" tabindex="0"><div class="skeleton skeleton--besar"></div><div class="skeleton skeleton--besar"></div><div class="skeleton skeleton--besar"></div><div class="skeleton skeleton--besar"></div></div>
+  <div class="tengah"><a class="btn btn--kuning" data-magnet href="direktori.html" style="color:var(--tinta)">Lihat Semua Direktori →</a></div>
 </div></section>
 
 <section class="section"><div class="wrap"><div class="cta" data-reveal>
@@ -110,11 +111,11 @@
   <div class="cols">
     <div><a class="brand" href="index.html"><img src="logo-mark.png" alt="" width="44" height="50" loading="lazy"><span>Mojosari<b>Hub</b></span></a>
       <p style="max-width:40ch;margin-top:14px;opacity:.75">Portal info lokal yang menghubungkan warga Mojosari dengan berita, event, dan usaha di sekitar.</p></div>
-    <div><h3>Jelajah</h3><ul><li><a href="index.html">Beranda</a></li><li><a href="index.html#berita">Berita</a></li><li><a href="direktori.html">Direktori</a></li><li><a href="https://www.facebook.com/share/g/17zaiMSysH/" target="_blank" rel="noopener">Grup Warga</a></li></ul></div>
+    <div><h3>Jelajah</h3><ul><li><a href="index.html">Beranda</a></li><li><a href="index.html#berita">Berita</a></li><li><a href="direktori.html">Direktori</a></li><li><a href="loker.html">Lowongan Kerja</a></li><li><a href="https://www.facebook.com/share/g/17zaiMSysH/" target="_blank" rel="noopener">Grup Warga</a></li></ul></div>
     <div><h3>Kontak</h3><ul><li><a href="https://wa.me/6282111887939" target="_blank" rel="noopener">+62 821-1188-7939</a></li><li><a href="mailto:admin@mojosarihub.com">admin@mojosarihub.com</a></li></ul></div>
   </div>
   <div class="raksasa" aria-hidden="true">MOJOSARI HUB</div>
-  <div class="copy"><span>&copy; 2026 Mojosari Hub. All rights reserved.</span><span>Crafted with 💛 by M.A</span></div>
+  <div class="copy"><span>&copy; 2026 Mojosari Hub. All rights reserved.</span><span>Crafted by Musika RH Studio</span></div>
 </div></footer>
 <button class="naik" type="button" aria-label="Kembali ke atas">🚀</button>
 <div class="toast" role="status"></div>

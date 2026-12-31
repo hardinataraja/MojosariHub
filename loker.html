@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lowongan Kerja Mojosari - Mojosari Hub</title>
+<meta name="description" content="Info lowongan kerja di Mojosari dan sekitarnya.">
+<meta name="developer" content="Musa Ababil">
+<meta name="portfolio" content="https://portofolio-musa.vercel.app">
+<meta name="author" content="Musa Ababil - portofolio-musa.vercel.app">
+<meta name="theme-color" content="#0868b5">
+<link rel="canonical" href="https://mojosarihub.com/loker.html">
+<link rel="icon" type="image/png" href="/logo-mojosarihub.png">
+<link rel="apple-touch-icon" href="/logo-mojosarihub.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="app.js"></script>
+<script defer src="loker.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Langsung ke konten</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="header"><div class="wrap nav">
+  <a class="brand" href="index.html"><img src="logo-mark.png" alt="" width="32" height="40"><span>Mojosari<b>Hub</b></span></a>
+  <nav aria-label="Utama"><ul class="menu" id="menu">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="index.html#berita">Berita</a></li>
+    <li><a href="direktori.html">Direktori</a></li>
+    <li><a href="loker.html" aria-current="page">Loker</a></li>
+    <li><a href="index.html#berita" data-event>Event</a></li>
+    <li class="hp-saja"><a href="https://www.facebook.com/share/g/17zaiMSysH/" target="_blank" rel="noopener">Grup Warga ↗</a></li>
+  </ul></nav>
+  <a class="btn btn--biru" data-magnet href="https://www.facebook.com/share/g/17zaiMSysH/" target="_blank" rel="noopener">👋 Grup Warga</a>
+  <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+</div></header>
+<main id="main">
+<div id="v-daftar">
+<section class="page-hero"><div class="wrap">
+  <span class="tag">💼 Info Loker</span>
+  <h1 style="margin:20px 0"><span style="display:inline-block;overflow:visible" class="kata">Lowongan</span> <span class="stabilo"><span style="display:inline-block;overflow:visible" class="kata">Kerja</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C50 3 90 20 130 10 S180 6 196 11"/></svg></span></h1>
+  <p style="max-width:52ch;margin-bottom:22px">Peluang kerja di Mojosari dan sekitarnya.</p>
+  <a class="btn btn--kuning" href="pasang-loker.html">📢 Pasang Lowongan</a>
+</div></section>
+<div class="filterbar"><div class="wrap"><div class="chips" id="tipe" role="group" aria-label="Tipe kerja">
+  <button type="button" class="chip" data-tipe="" aria-pressed="true">✨ Semua</button></div></div></div>
+<section class="section"><div class="wrap">
+  <p class="awas">⚠️ Waspada penipuan: perusahaan yang benar tidak meminta uang dari pelamar.</p>
+  <label class="cari"><span class="sr">Cari lowongan</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg>
+  <input type="search" id="biz-search" placeholder="Cari posisi, perusahaan, atau lokasi..." autocomplete="off"></label>
+  <div class="daftar daftar-loker" id="list-loker"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+</div></section>
+</div>
+<article class="artikel" id="v-detail" style="padding-top:130px" hidden></article>
+</main>
+<footer class="footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="index.html"><img src="logo-mark.png" alt="" width="44" height="50" loading="lazy"><span>Mojosari<b>Hub</b></span></a>
+      <p style="max-width:40ch;margin-top:14px;opacity:.75">Portal info lokal yang menghubungkan warga Mojosari dengan berita, event, dan usaha di sekitar.</p></div>
+    <div><h3>Jelajah</h3><ul><li><a href="index.html">Beranda</a></li><li><a href="index.html#berita">Berita</a></li><li><a href="direktori.html">Direktori</a></li><li><a href="loker.html">Lowongan Kerja</a></li><li><a href="https://www.facebook.com/share/g/17zaiMSysH/" target="_blank" rel="noopener">Grup Warga</a></li></ul></div>
+    <div><h3>Kontak</h3><ul><li><a href="https://wa.me/6282111887939" target="_blank" rel="noopener">+62 821-1188-7939</a></li><li><a href="mailto:admin@mojosarihub.com">admin@mojosarihub.com</a></li></ul></div>
+  </div>
+  <div class="raksasa" aria-hidden="true">MOJOSARI HUB</div>
+  <div class="copy"><span>&copy; 2026 Mojosari Hub. All rights reserved.</span><span>Crafted with 💛 by M.A</span></div>
+</div></footer>
+<button class="naik" type="button" aria-label="Kembali ke atas">🚀</button>
+<div class="toast" role="status"></div>
+<div class="wipe" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+</body>
+</html>
